@@ -318,6 +318,17 @@
         function hideOverlay() {
             document.getElementById('overlay').classList.add('hidden');
             document.body.style.overflow = 'auto'; // Re-enable scrolling
+            localStorage.setItem('overlayShown', 'true'); // Store in localStorage
+        }
+
+        // Check if the overlay has been shown before
+        window.onload = function() {
+            if (localStorage.getItem('overlayShown') === 'true') {
+                document.getElementById('overlay').classList.add('hidden');
+                document.body.style.overflow = 'auto'; // Re-enable scrolling
+            } else {
+                document.body.style.overflow = 'hidden'; // Prevent scrolling
+            }
         }
 
         // Disable right-click
