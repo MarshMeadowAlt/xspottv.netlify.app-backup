@@ -153,16 +153,6 @@
         document.addEventListener('dragstart', function (e) {
             e.preventDefault();
         });
-
-        // Check if DevTools is open and alert the user
-        (function () {
-            const devtools = /./;
-            devtools.toString = function () {
-                alert('Please respect our work! Developer tools have been disabled.');
-                document.body.style.display = 'none';
-            };
-            console.log('%c', devtools);
-        })();
     </script>
 </body>
 </html>
