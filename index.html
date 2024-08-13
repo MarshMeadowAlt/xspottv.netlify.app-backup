@@ -56,6 +56,15 @@
             font-size: 24px;
             margin-bottom: 15px;
             color: #1DB954;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .download-section h1 img {
+            width: 30px; /* Adjust size as needed */
+            height: auto;
         }
 
         .download-section p {
@@ -112,6 +121,27 @@
             text-decoration: underline;
         }
 
+        .features {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #b3b3b3;
+        }
+
+        .features h2 {
+            font-size: 20px;
+            color: #1DB954;
+            margin-bottom: 10px;
+        }
+
+        .features ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .features li {
+            margin-bottom: 10px;
+        }
+
         /* Responsive Design */
         @media (max-width: 768px) {
             .container {
@@ -159,7 +189,10 @@
             <img src="images/featured-image-8.png" alt="XSpot TV Preview">
         </div>
         <div class="download-section">
-            <h1>XSpot TV</h1>
+            <h1>
+                <img src="images/f16a67b93d7e7c64355e35851377e1eb.jpg" alt="XSpot TV Logo">
+                XSpot TV
+            </h1>
             <p>A Spotify Mod for Android TV</p>
             <div class="download-buttons">
                 <a href="xspot-tv.apk" download>
@@ -168,6 +201,15 @@
                 </a>
             </div>
             <p class="mirror-link">Having issues? Try the <a href="mirror/xspot-tv.apk" download>mirror download</a>.</p>
+            <div class="features">
+                <h2>Features</h2>
+                <ul>
+                    <li>Ad-free experience</li>
+                    <li>No interruptions</li>
+                    <li>High-quality streaming</li>
+                    <li>Customizable interface</li>
+                </ul>
+            </div>
         </div>
     </div>
 
