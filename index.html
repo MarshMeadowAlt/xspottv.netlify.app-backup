@@ -152,6 +152,7 @@
             height: 24px;
             margin: 0 5px;
             vertical-align: middle;
+            cursor: pointer; /* Indicate that the image is clickable */
         }
 
         .disclaimer {
@@ -226,6 +227,29 @@
 
         .overlay button:hover {
             background-color: #17a547;
+        }
+
+        /* Temporary Message Styles */
+        .message-overlay {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+            z-index: 1001;
+            transform: translateY(100%);
+            transition: transform 0.5s ease-out;
+        }
+
+        .message-overlay.show {
+            transform: translateY(0);
+        }
+
+        .message-overlay p {
+            margin: 0;
         }
 
         /* Responsive Design */
@@ -303,7 +327,7 @@
             </div>
             <p class="mirror-link">Having issues? Try the <a href="mirror/xspot-tv.apk" download>mirror download</a>.</p>
             <div class="social-links">
-                <a href="https://github.com"><img src="images/icone-github-verte.png" alt="GitHub"></a>
+                <img src="images/icone-github-verte.png" alt="GitHub" onclick="showMessage()">
                 <a href="https://telegram.org"><img src="images/telegram-xxl.png" alt="Telegram"></a>
                 <a href="https://discord.com"><img src="images/discord-2-512.png" alt="Discord"></a>
             </div>
@@ -314,11 +338,23 @@
         <strong>Disclaimer:</strong> We are not affiliated with Spotify or the developers of these apps.
     </p>
 
+    <div class="message-overlay" id="message-overlay">
+        <p>Sorry, this is not available at this time.</p>
+    </div>
+
     <script>
         function hideOverlay() {
             document.getElementById('overlay').classList.add('hidden');
             document.body.style.overflow = 'auto'; // Re-enable scrolling
             localStorage.setItem('overlayShown', 'true'); // Store in localStorage
+        }
+
+        function showMessage() {
+            const messageOverlay = document.getElementById('message-overlay');
+            messageOverlay.classList.add('show');
+            setTimeout(() => {
+                messageOverlay.classList.remove('show');
+            }, 5000); // Show message for 5 seconds
         }
 
         // Check if the overlay has been shown before
