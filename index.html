@@ -98,6 +98,7 @@
         .download-buttons {
             display: flex;
             flex-direction: column;
+            align-items: center;
         }
 
         .download-buttons a {
@@ -252,6 +253,30 @@
             margin: 0;
         }
 
+        /* Info Section Styles */
+        .info-section {
+            display: none;
+            background-color: rgba(0, 0, 0, 0.9);
+            color: #fff;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.7);
+            text-align: left;
+        }
+
+        .info-section p {
+            margin: 5px 0;
+        }
+
+        .show-info {
+            cursor: pointer;
+            color: #1DB954;
+            text-decoration: underline;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
         /* Responsive Design */
         @media (max-width: 768px) {
             .container {
@@ -300,6 +325,10 @@
         <button onclick="hideOverlay()">Continue</button>
     </div>
 
+    <div class="message-overlay" id="message-overlay">
+        <p>Sorry, this is not available at this time.</p>
+    </div>
+
     <div class="container">
         <div class="preview-image">
             <img src="images/featured-image-8.png" alt="XSpot TV Preview">
@@ -324,6 +353,14 @@
                     <img src="images/f16a67b93d7e7c64355e35851377e1eb.png" alt="XSpot TV Logo">
                     Download APK
                 </a>
+                <div class="show-info" onclick="toggleInfo()">See More Info</div>
+                <div class="info-section" id="info-section">
+                    <p><strong>Version:</strong> 1.9.0</p>
+                    <p><strong>Architecture:</strong> armeabi-v7a & x86</p>
+                    <p><strong>Package:</strong> com.spotify.tv.android</p>
+                    <p><strong>Min:</strong> Android 5.0</p>
+                    <p><strong>DPI:</strong> nodpi</p>
+                </div>
             </div>
             <p class="mirror-link">Having issues? Try the <a href="mirror/xspot-tv.apk" download>mirror download</a>.</p>
             <div class="social-links">
@@ -338,10 +375,6 @@
         <strong>Disclaimer:</strong> We are not affiliated with Spotify or the developers of these apps.
     </p>
 
-    <div class="message-overlay" id="message-overlay">
-        <p>Sorry, this is not available at this time.</p>
-    </div>
-
     <script>
         function hideOverlay() {
             document.getElementById('overlay').classList.add('hidden');
@@ -355,6 +388,15 @@
             setTimeout(() => {
                 messageOverlay.classList.remove('show');
             }, 5000); // Show message for 5 seconds
+        }
+
+        function toggleInfo() {
+            const infoSection = document.getElementById('info-section');
+            if (infoSection.style.display === 'none' || infoSection.style.display === '') {
+                infoSection.style.display = 'block';
+            } else {
+                infoSection.style.display = 'none';
+            }
         }
 
         // Check if the overlay has been shown before
