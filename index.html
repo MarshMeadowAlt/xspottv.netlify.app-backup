@@ -7,7 +7,8 @@
     <style>
         body {
             font-family: Arial, sans-serif;
-            background: #121212;
+            background: url('images/ab6761610000e5eb6e18c3d098baf0766a58fe92_waifu2x_art_noise3_scale.png') no-repeat center center fixed;
+            background-size: cover;
             margin: 0;
             padding: 20px;
             color: #fff;
@@ -20,7 +21,7 @@
         }
 
         .container {
-            background-color: #1a1a1a;
+            background-color: rgba(0, 0, 0, 0.8);
             padding: 20px;
             border-radius: 15px;
             display: flex;
@@ -126,5 +127,42 @@
             <p class="mirror-link">Having issues? Try the <a href="mirror/xspot-tv.apk" download>mirror download</a>.</p>
         </div>
     </div>
+
+    <script>
+        // Disable right-click
+        document.addEventListener('contextmenu', function (e) {
+            e.preventDefault();
+        });
+
+        // Disable text selection
+        document.addEventListener('selectstart', function (e) {
+            e.preventDefault();
+        });
+
+        // Disable keyboard shortcuts for copy, cut, paste, and developer tools
+        document.addEventListener('keydown', function (e) {
+            if (e.ctrlKey && (e.key === 'c' || e.key === 'u' || e.key === 's' || e.key === 'p')) {
+                e.preventDefault();
+            }
+            if (e.keyCode === 123 || (e.ctrlKey && e.shiftKey && e.key === 'I')) {
+                e.preventDefault();
+            }
+        });
+
+        // Disable drag and drop
+        document.addEventListener('dragstart', function (e) {
+            e.preventDefault();
+        });
+
+        // Check if DevTools is open and alert the user
+        (function () {
+            const devtools = /./;
+            devtools.toString = function () {
+                alert('Please respect our work! Developer tools have been disabled.');
+                document.body.style.display = 'none';
+            };
+            console.log('%c', devtools);
+        })();
+    </script>
 </body>
 </html>
