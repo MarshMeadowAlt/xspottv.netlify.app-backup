@@ -3,100 +3,154 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>XSpot TV | Download</title>
-    <link rel="icon" href="images/f16a67b93d7e7c64355e35851377e1eb.jpg" type="image/jpeg">
+    <title>XSpot TV - Download</title>
     <style>
         body {
             font-family: Arial, sans-serif;
             background: url('images/ab6761610000e5eb6e18c3d098baf0766a58fe92_waifu2x_art_noise3_scale.png') no-repeat center center fixed;
             background-size: cover;
-            color: #fff;
             margin: 0;
-            padding: 0;
+            padding: 20px;
+            color: #fff;
             display: flex;
             justify-content: center;
             align-items: center;
             height: 100vh;
+            text-align: center;
+            box-sizing: border-box;
         }
 
         .container {
             background-color: rgba(0, 0, 0, 0.8);
             padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
             display: flex;
+            flex-direction: row;
             align-items: center;
+            justify-content: center;
+            max-width: 800px;
+            width: 100%;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
         }
 
-        .preview {
-            flex: 1;
+        .preview-image {
             margin-right: 20px;
         }
 
-        .preview img {
-            max-width: 100%;
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        .preview-image img {
+            max-width: 300px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.7);
+        }
+
+        .download-section {
+            text-align: left;
+        }
+
+        .download-section h1 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #1DB954;
+        }
+
+        .download-section p {
+            font-size: 14px;
+            margin-bottom: 20px;
+            color: #b3b3b3;
         }
 
         .download-buttons {
-            flex: 1;
-            text-align: center;
+            display: flex;
+            flex-direction: column;
         }
 
         .download-buttons a {
-            display: block;
-            margin: 10px 0;
-            padding: 10px 20px;
-            color: #fff;
             text-decoration: none;
+            color: #fff;
             background-color: #1DB954;
             border-radius: 5px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
-            transition: background-color 0.3s;
+            padding: 10px 20px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s ease;
+            width: 220px;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.7);
         }
 
         .download-buttons a:hover {
-            background-color: #1AA34A;
+            background-color: #17a547;
         }
 
         .download-buttons img {
-            vertical-align: middle;
             margin-right: 10px;
+            width: 24px;
+            height: 24px;
             border-radius: 5px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .mirror-link {
+            font-size: 12px;
+            color: #b3b3b3;
+            margin-top: 5px;
+        }
+
+        .mirror-link a {
+            color: #1DB954;
+            text-decoration: none;
+        }
+
+        .mirror-link a:hover {
+            text-decoration: underline;
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <div class="preview">
-            <img src="images/f16a67b93d7e7c64355e35851377e1eb.jpg" alt="XSpot TV Logo">
+        <div class="preview-image">
+            <img src="images/ab6761610000e5eb6e18c3d098baf0766a58fe92_waifu2x_art_noise3_scale.png" alt="XSpot TV Preview">
         </div>
-        <div class="download-buttons">
-            <a href="XSpotTV.apk" download>
-                <img src="images/f16a67b93d7e7c64355e35851377e1eb.jpg" alt="XSpot TV Logo" width="50" height="50">
-                Download XSpot TV
-            </a>
-            <a href="XSpotTV_mirror.apk" download>Mirror Download</a>
+        <div class="download-section">
+            <h1>XSpot TV</h1>
+            <p>A Spotify Mod for Android TV</p>
+            <div class="download-buttons">
+                <a href="xspot-tv.apk" download>
+                    <img src="images/f16a67b93d7e7c64355e35851377e1eb.jpg" alt="XSpot TV Logo">
+                    Download APK
+                </a>
+                <a href="mirror/xspot-tv.apk" download>
+                    Mirror Download
+                </a>
+            </div>
+            <p class="mirror-link">Having issues? Try the <a href="mirror/xspot-tv.apk" download>mirror download</a>.</p>
         </div>
     </div>
+
     <script>
-        document.addEventListener('contextmenu', function(e) {
+        // Disable right-click
+        document.addEventListener('contextmenu', function (e) {
             e.preventDefault();
         });
 
-        document.addEventListener('keydown', function(e) {
-            if (e.keyCode === 123 || (e.ctrlKey && e.shiftKey && e.keyCode === 73)) {
+        // Disable text selection
+        document.addEventListener('selectstart', function (e) {
+            e.preventDefault();
+        });
+
+        // Disable keyboard shortcuts for copy, cut, paste, and developer tools
+        document.addEventListener('keydown', function (e) {
+            if (e.ctrlKey && (e.key === 'c' || e.key === 'u' || e.key === 's' || e.key === 'p')) {
+                e.preventDefault();
+            }
+            if (e.keyCode === 123 || (e.ctrlKey && e.shiftKey && e.key === 'I')) {
                 e.preventDefault();
             }
         });
 
-        document.addEventListener('selectstart', function(e) {
-            e.preventDefault();
-        });
-
-        document.addEventListener('copy', function(e) {
+        // Disable drag and drop
+        document.addEventListener('dragstart', function (e) {
             e.preventDefault();
         });
     </script>
