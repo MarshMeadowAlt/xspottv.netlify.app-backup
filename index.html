@@ -7,8 +7,7 @@
     <style>
         body {
             font-family: Arial, sans-serif;
-            background: url('images/ab6761610000e5eb6e18c3d098baf0766a58fe92_waifu2x_art_noise3_scale.png') no-repeat center center fixed;
-            background-size: cover;
+            background: #121212;
             margin: 0;
             padding: 20px;
             color: #fff;
@@ -21,15 +20,16 @@
         }
 
         .container {
-            background-color: rgba(0, 0, 0, 0.7);
+            background-color: #1a1a1a;
             padding: 20px;
-            border-radius: 10px;
+            border-radius: 15px;
             display: flex;
             flex-direction: row;
             align-items: center;
             justify-content: center;
             max-width: 800px;
             width: 100%;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
         }
 
         .preview-image {
@@ -38,7 +38,8 @@
 
         .preview-image img {
             max-width: 300px;
-            border-radius: 10px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.7);
         }
 
         .download-section {
@@ -48,9 +49,16 @@
         .download-section h1 {
             font-size: 24px;
             margin-bottom: 15px;
+            color: #1DB954;
         }
 
-        .download-section .download-buttons {
+        .download-section p {
+            font-size: 14px;
+            margin-bottom: 20px;
+            color: #b3b3b3;
+        }
+
+        .download-buttons {
             display: flex;
             flex-direction: column;
         }
@@ -58,7 +66,7 @@
         .download-buttons a {
             text-decoration: none;
             color: #fff;
-            background-color: #1db954;
+            background-color: #1DB954;
             border-radius: 5px;
             padding: 10px 20px;
             margin-bottom: 10px;
@@ -66,7 +74,9 @@
             align-items: center;
             justify-content: center;
             transition: background-color 0.3s ease;
-            width: 200px;
+            width: 220px;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.7);
         }
 
         .download-buttons a:hover {
@@ -77,6 +87,22 @@
             margin-right: 10px;
             width: 24px;
             height: 24px;
+            border-radius: 5px;
+        }
+
+        .mirror-link {
+            font-size: 12px;
+            color: #b3b3b3;
+            margin-top: 5px;
+        }
+
+        .mirror-link a {
+            color: #1DB954;
+            text-decoration: none;
+        }
+
+        .mirror-link a:hover {
+            text-decoration: underline;
         }
     </style>
 </head>
@@ -86,7 +112,8 @@
             <img src="images/ab6761610000e5eb6e18c3d098baf0766a58fe92_waifu2x_art_noise3_scale.png" alt="XSpot TV Preview">
         </div>
         <div class="download-section">
-            <h1>XSpot TV - Spotify Mod for Android TV</h1>
+            <h1>XSpot TV</h1>
+            <p>A Spotify Mod for Android TV</p>
             <div class="download-buttons">
                 <a href="xspot-tv.apk" download>
                     <img src="images/f16a67b93d7e7c64355e35851377e1eb.jpg" alt="XSpot TV Logo">
@@ -96,6 +123,7 @@
                     Mirror Download
                 </a>
             </div>
+            <p class="mirror-link">Having issues? Try the <a href="mirror/xspot-tv.apk" download>mirror download</a>.</p>
         </div>
     </div>
 </body>
