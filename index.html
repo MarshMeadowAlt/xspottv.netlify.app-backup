@@ -16,10 +16,10 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
+            min-height: 100vh;
             text-align: center;
             box-sizing: border-box;
-            overflow: hidden;
+            flex-direction: column;
         }
 
         .container {
@@ -34,6 +34,7 @@
             width: 100%;
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
             box-sizing: border-box;
+            margin-bottom: 20px;
         }
 
         .preview-image {
@@ -163,8 +164,9 @@
             padding: 10px;
             border-radius: 5px;
             text-align: center;
-            margin-top: 20px;
             font-weight: bold;
+            max-width: 800px;
+            margin: 0 auto;
         }
 
         .disclaimer a {
