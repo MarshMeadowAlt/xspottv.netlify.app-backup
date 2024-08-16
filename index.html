@@ -19,7 +19,7 @@
             height: 100vh;
             text-align: center;
             box-sizing: border-box;
-            overflow: hidden; /* Prevent scrolling when overlay is visible */
+            overflow: hidden;
         }
 
         .container {
@@ -28,9 +28,9 @@
             border-radius: 15px;
             display: flex;
             flex-direction: row;
-            align-items: center;
-            justify-content: center;
-            max-width: 800px;
+            align-items: flex-start;
+            justify-content: space-between;
+            max-width: 1000px;
             width: 100%;
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
             box-sizing: border-box;
@@ -39,11 +39,12 @@
         .preview-image {
             margin-right: 20px;
             flex-shrink: 0;
+            width: 100%;
+            max-width: 300px;
         }
 
         .preview-image img {
-            max-width: 400px; /* Adjust size as needed */
-            width: 100%; /* Make image responsive */
+            width: 100%;
             border-radius: 15px;
             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.7);
         }
@@ -59,12 +60,11 @@
             color: #1DB954;
             display: flex;
             align-items: center;
-            justify-content: center;
             gap: 10px;
         }
 
         .download-section h1 img {
-            width: 30px; /* Adjust size as needed */
+            width: 30px;
             height: auto;
         }
 
@@ -98,7 +98,7 @@
         .download-buttons {
             display: flex;
             flex-direction: column;
-            align-items: center;
+            align-items: flex-start;
         }
 
         .download-buttons a {
@@ -153,7 +153,7 @@
             height: 24px;
             margin: 0 5px;
             vertical-align: middle;
-            cursor: pointer; /* Indicate that the image is clickable */
+            cursor: pointer;
         }
 
         .disclaimer {
@@ -163,13 +163,7 @@
             padding: 10px;
             border-radius: 5px;
             text-align: center;
-            position: fixed;
-            bottom: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            max-width: 600px; /* Adjust width as needed */
-            width: 100%;
-            box-sizing: border-box;
+            margin-top: 20px;
             font-weight: bold;
         }
 
@@ -278,27 +272,40 @@
         }
 
         /* Responsive Design */
-        @media (max-width: 768px) {
+        @media (max-width: 1024px) {
             .container {
                 flex-direction: column;
-                text-align: center;
+                align-items: center;
             }
 
             .preview-image {
-                margin: 0 0 20px 0;
+                margin-bottom: 20px;
             }
 
+            .download-section {
+                text-align: center;
+            }
+
+            .download-buttons {
+                align-items: center;
+            }
+        }
+
+        @media (max-width: 768px) {
             .preview-image img {
                 max-width: 300px;
             }
 
             .download-buttons a {
-                width: 100%;
-                max-width: none;
+                max-width: 200px;
             }
         }
 
         @media (max-width: 480px) {
+            .preview-image img {
+                max-width: 200px;
+            }
+
             .download-section h1 {
                 font-size: 20px;
             }
@@ -310,10 +317,6 @@
             .download-buttons a {
                 font-size: 14px;
                 padding: 8px 16px;
-            }
-
-            .preview-image img {
-                max-width: 250px;
             }
         }
     </style>
@@ -334,105 +337,61 @@
             <img src="images/featured-image-8.png" alt="XSpot TV Preview">
         </div>
         <div class="download-section">
-            <h1>
-                <img src="images/f16a67b93d7e7c64355e35851377e1eb.png" alt="XSpot TV Logo">
-                XSpot TV
-            </h1>
-            <p>A Spotify Mod for Android TV</p>
+            <h1><img src="images/spotify-icon.png" alt="Spotify Logo">XSpot TV Download</h1>
+            <p>Download the modded Spotify app for Android TV.</p>
+
             <div class="features">
-                <h2>Features</h2>
+                <h2>Features:</h2>
                 <ul>
-                    <li>Ad-free experience</li>
-                    <li>No interruptions</li>
-                    <li>High-quality streaming</li>
-                    <li>Customizable interface</li>
+                    <li>Ad-Free Music Streaming</li>
+                    <li>Unlimited Skips</li>
+                    <li>Offline Downloads</li>
+                    <li>High-Quality Audio</li>
                 </ul>
             </div>
+
             <div class="download-buttons">
-                <a href="https://ava1.androidfilehost.com/dl/aB3ScTKmq4VswBAiOEz3cw/1723620012/6006931924117917314/com.spotify.tv.android_v1.9.0-adfree.apk" download>
-                    <img src="images/f16a67b93d7e7c64355e35851377e1eb.png" alt="XSpot TV Logo">
-                    Download APK
-                </a>
-                <div class="show-info" onclick="toggleInfo()">See More Info</div>
-                <div class="info-section" id="info-section">
-                    <p><strong>Version:</strong> 1.9.0</p>
-                    <p><strong>Architecture:</strong> armeabi-v7a & x86</p>
-                    <p><strong>Package:</strong> com.spotify.tv.android</p>
-                    <p><strong>Min:</strong> Android 5.0</p>
-                    <p><strong>DPI:</strong> nodpi</p>
-                </div>
+                <a href="#" onclick="showTemporaryMessage()">Download APK</a>
+                <a href="#" onclick="showTemporaryMessage()">Download OBB</a>
             </div>
-            <p class="mirror-link">Having issues? Try the <a href="mirror/xspot-tv.apk" download>mirror download</a>.</p>
-            <div class="social-links">
-                <img src="images/icone-github-verte.png" alt="GitHub" onclick="showMessage()">
-                <a href="https://t.me/+UopaB6l_YbpiYmEx"><img src="images/telegram-xxl.png" alt="Telegram"></a>
-                <a href="https://discord.com"><img src="images/discord-2-512.png" alt="Discord"></a>
+
+            <div class="mirror-link">
+                <p>Looking for a mirror? <a href="#" onclick="showTemporaryMessage()">Click here</a>.</p>
             </div>
+
+            <div class="info-section" id="info-section">
+                <p>Please Note: This app is not officially affiliated with Spotify. Use at your own risk.</p>
+                <p>For more information, visit our <a href="#" onclick="showTemporaryMessage()">FAQ page</a>.</p>
+            </div>
+            <div class="show-info" onclick="toggleInfoSection()">More Info</div>
         </div>
     </div>
 
-    <p class="disclaimer">
-        <strong>Disclaimer:</strong> We are not affiliated with Spotify or the developers of these apps.
-    </p>
+    <div class="disclaimer">
+        <p>We do not host any content or servers provided in this app. For more DMCA info, <a href="#" onclick="showTemporaryMessage()">click here</a>.</p>
+    </div>
 
     <script>
         function hideOverlay() {
             document.getElementById('overlay').classList.add('hidden');
-            document.body.style.overflow = 'auto'; // Re-enable scrolling
-            localStorage.setItem('overlayShown', 'true'); // Store in localStorage
         }
 
-        function showMessage() {
-            const messageOverlay = document.getElementById('message-overlay');
+        function showTemporaryMessage() {
+            var messageOverlay = document.getElementById('message-overlay');
             messageOverlay.classList.add('show');
-            setTimeout(() => {
+            setTimeout(function() {
                 messageOverlay.classList.remove('show');
-            }, 5000); // Show message for 5 seconds
+            }, 3000);
         }
 
-        function toggleInfo() {
-            const infoSection = document.getElementById('info-section');
+        function toggleInfoSection() {
+            var infoSection = document.getElementById('info-section');
             if (infoSection.style.display === 'none' || infoSection.style.display === '') {
                 infoSection.style.display = 'block';
             } else {
                 infoSection.style.display = 'none';
             }
         }
-
-        // Check if the overlay has been shown before
-        window.onload = function() {
-            if (localStorage.getItem('overlayShown') === 'true') {
-                document.getElementById('overlay').classList.add('hidden');
-                document.body.style.overflow = 'auto'; // Re-enable scrolling
-            } else {
-                document.body.style.overflow = 'hidden'; // Prevent scrolling
-            }
-        }
-
-        // Disable right-click
-        document.addEventListener('contextmenu', function (e) {
-            e.preventDefault();
-        });
-
-        // Disable text selection
-        document.addEventListener('selectstart', function (e) {
-            e.preventDefault();
-        });
-
-        // Disable keyboard shortcuts for copy, cut, paste, and developer tools
-        document.addEventListener('keydown', function (e) {
-            if (e.ctrlKey && (e.key === 'c' || e.key === 'u' || e.key === 's' || e.key === 'p')) {
-                e.preventDefault();
-            }
-            if (e.keyCode === 123 || (e.ctrlKey && e.shiftKey && e.key === 'I')) {
-                e.preventDefault();
-            }
-        });
-
-        // Disable drag and drop
-        document.addEventListener('dragstart', function (e) {
-            e.preventDefault();
-        });
     </script>
 </body>
 </html>
