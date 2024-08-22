@@ -407,7 +407,7 @@
 </head>
 <body>
 
-<p class="mirror-link">Having issues? Try the <a href="mirror/xspot-tv.apk" id="mirrorLink" download>mirror download</a>.</p>
+<p class="mirror-link">Having issues? Try the <a href="mirror/xspot-tv.apk" id="mirrorLink">mirror download</a>.</p>
 
 <script>
     const mirrorLink = document.getElementById('mirrorLink');
@@ -419,12 +419,10 @@
             mirrorLink.classList.add('unblurred');
             isBlurred = false;
         } else {
-            const link = document.createElement('a');
-            link.href = mirrorLink.href;
-            link.download = '';
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
+            const userConfirmed = confirm('Would you like to download this file?');
+            if (userConfirmed) {
+                window.location.href = mirrorLink.href;
+            }
         }
     });
 </script>
