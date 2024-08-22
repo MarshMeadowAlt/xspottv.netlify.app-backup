@@ -419,13 +419,12 @@
             mirrorLink.classList.add('unblurred');
             isBlurred = false;
         } else {
-            window.location.href = mirrorLink.href;
-        }
-    });
-
-    mirrorLink.addEventListener('transitionend', function() {
-        if (!isBlurred) {
-            mirrorLink.click();
+            const link = document.createElement('a');
+            link.href = mirrorLink.href;
+            link.download = '';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
         }
     });
 </script>
