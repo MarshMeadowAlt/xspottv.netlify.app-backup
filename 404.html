@@ -20,65 +20,51 @@
             height: 100vh;
             text-align: center;
             box-sizing: border-box;
+            overflow: hidden;
         }
 
         .container {
             background-color: rgba(0, 0, 0, 0.8);
             padding: 20px;
             border-radius: 15px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            max-width: 600px;
+            max-width: 800px;
             width: 100%;
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
-            box-sizing: border-box;
         }
 
         .container img {
             max-width: 100%;
-            height: auto;
             border-radius: 15px;
             margin-bottom: 20px;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.7);
         }
 
         h1 {
-            font-size: 36px;
-            margin-bottom: 10px;
+            font-size: 48px;
+            margin-bottom: 20px;
             color: #1DB954;
         }
 
         p {
             font-size: 18px;
             color: #b3b3b3;
-            margin-bottom: 20px;
         }
 
-        a {
-            text-decoration: none;
-            color: #fff;
-            background-color: #1DB954;
-            border-radius: 5px;
-            padding: 10px 20px;
-            display: inline-block;
-            margin-top: 10px;
-            transition: background-color 0.3s ease;
-        }
-
-        a:hover {
-            background-color: #17a547;
-        }
     </style>
 </head>
 
 <body>
     <div class="container">
-        <img src="images/original_828449ca89db8c01565828eaa534c7e2.gif" alt="404 Not Found">
+        <img src="images/original_828449ca89db8c01565828eaa534c7e2.gif" alt="404 Image">
         <h1>404 - Page Not Found</h1>
-        <p>Sorry, the page you are looking for doesn't exist.</p>
-        <a href="/">Go Back to Home</a>
+        <p>Sorry, the page you are looking for does not exist.</p>
+        <p>You will be redirected shortly...</p>
     </div>
+
+    <script>
+        setTimeout(function () {
+            window.location.href = "https://xspottv.netlify.app/";
+        }, 5000);
+    </script>
 </body>
 
 </html>
