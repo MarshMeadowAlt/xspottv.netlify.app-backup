@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <style>
         /* Fullscreen overlay for the loading image */
         #loading-overlay {
@@ -17,6 +18,7 @@
             align-items: center;
             justify-content: center;
             z-index: 1000;
+            opacity: 1;
             transition: opacity 1s ease; /* Smooth fade-out transition */
         }
 
@@ -27,9 +29,9 @@
             height: auto;
         }
 
-        /* Hide the main content initially */
+        /* Main content */
         #content {
-            display: none;
+            display: none; /* Hide main content initially */
         }
     </style>
 </head>
@@ -40,7 +42,7 @@
         <img src="images/Spotify-Loading-Animation-4.gif" alt="Loading...">
     </div>
 
-    <!-- Your main content goes here -->
+    <!-- Main content -->
     <div id="content">
         <!-- The rest of your webpage content -->
     </div>
@@ -48,7 +50,6 @@
     <script>
         // Show the loading image for 3 seconds, then fade it out and show the main content
         window.onload = function() {
-            // Delay to ensure the page content is fully loaded
             setTimeout(function() {
                 var overlay = document.getElementById('loading-overlay');
                 overlay.style.opacity = '0'; // Start fade-out
