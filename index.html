@@ -391,7 +391,7 @@
                 </div>
             </div>
             
-<meta charset="UTF-8">
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <style>
         .mirror-link a {
@@ -406,22 +406,28 @@
 </head>
 <body>
 
-<p class="mirror-link">Having issues? Try the <a href="mirror/xspot-tv.apk" download id="mirrorLink">mirror download</a>.</p>
+<p class="mirror-link">Having issues? Try the <a href="mirror/xspot-tv.apk" id="mirrorLink">mirror download</a>.</p>
 
 <script>
     const mirrorLink = document.getElementById('mirrorLink');
     let isBlurred = true;
 
     mirrorLink.addEventListener('click', function(event) {
+        event.preventDefault();
         if (isBlurred) {
-            event.preventDefault();
             mirrorLink.classList.add('unblurred');
             isBlurred = false;
         } else {
             window.location.href = mirrorLink.href;
         }
     });
-</script>    
+
+    mirrorLink.addEventListener('transitionend', function() {
+        if (!isBlurred) {
+            mirrorLink.click();
+        }
+    });
+</script>
     
             <div class="social-links">
                 <img src="images/icone-github-verte.png" alt="GitHub" onclick="showMessage()">
