@@ -4,7 +4,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <style>
         /* Fullscreen overlay for the loading image */
         #loading-overlay {
@@ -19,7 +18,7 @@
             justify-content: center;
             z-index: 1000;
             opacity: 1;
-            transition: opacity 1s ease; /* Smooth fade-out transition */
+            transition: opacity 0.5s ease; /* Fast fade-out transition */
         }
 
         /* Image styling */
@@ -60,7 +59,7 @@
                 setTimeout(function() {
                     overlay.style.display = 'none'; // Remove overlay from view
                     document.getElementById('content').style.display = 'block'; // Show main content
-                }, 1000); // Matches the fade-out transition duration
+                }, 500); // Matches the fade-out transition duration
             }, 3000); // Display the loading screen for 3 seconds
         };
     </script>
