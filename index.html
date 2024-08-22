@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loading Screen</title>
     <style>
         /* Fullscreen overlay for the loading image */
         #loading-overlay {
@@ -21,7 +22,7 @@
 
         /* Image styling */
         #loading-overlay img {
-            width: 50%; /* Use a percentage to make it responsive */
+            width: 50%; /* Responsive size */
             max-width: 300px; /* Max width for larger screens */
             height: auto;
         }
@@ -61,8 +62,8 @@
                 setTimeout(function() {
                     overlay.style.display = 'none';
                     document.getElementById('content').style.display = 'block';
-                }, 1000); // Match this time with the fade-out transition duration
-            }, 3000); // Time to display the loading screen (3 seconds)
+                }, 1000); // Matches the fade-out transition duration
+            }, 2000); // Start fade-out after 2 seconds (so it completes by 3 seconds)
         };
     </script>
 
