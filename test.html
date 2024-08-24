@@ -16,8 +16,10 @@
             background-color: #000;
         }
         #loading-image {
-            width: 100px;  /* Adjust width as needed */
-            height: 100px; /* Adjust height as needed */
+            max-width: 100px; /* Maximum width */
+            max-height: 100px; /* Maximum height */
+            width: auto; /* Maintain aspect ratio */
+            height: auto; /* Maintain aspect ratio */
             opacity: 1;
             transition: opacity 0.5s ease-out;
         }
