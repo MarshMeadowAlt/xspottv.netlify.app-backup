@@ -3,36 +3,334 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Loading Animation</title>
+    <title>XSpot TV - Download</title>
+
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="XSpot TV - Download">
+    <meta property="og:description" content="Download XSpot TV, a Spotify Mod for Android TV. Enjoy ad-free, high-quality streaming with a customizable interface.">
+    <meta property="og:image" content="https://xspottv.netlify.app/images/f16a67b93d7e7c64355e35851377e1eb.png">
+    <meta property="og:url" content="https://xspottv.netlify.app">
+    <meta property="og:type" content="website">
+
+    <!-- Twitter Card Meta Tags (for better display on Twitter) -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="XSpot TV - Download">
+    <meta name="twitter:description" content="Download XSpot TV, a Spotify Mod for Android TV. Enjoy ad-free, high-quality streaming with a customizable interface.">
+    <meta name="twitter:image" content="https://xspottv.netlify.app/images/f16a67b93d7e7c64355e35851377e1eb.png">
+    <meta name="twitter:site" content="@YourTwitterHandle">
+
+    <!-- Favicon -->
+    <link rel="icon" href="images/f16a67b93d7e7c64355e35851377e1eb.png" type="image/jpeg">
+
     <style>
-        body, html {
+        /* General Styles */
+        body {
+            font-family: Arial, sans-serif;
             margin: 0;
             padding: 0;
-            height: 100%;
-            width: 100%;
+            background: url('images/ab6761610000e5eb6e18c3d098baf0766a58fe92_waifu2x_art_noise3_scale.png') no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
             display: flex;
             justify-content: center;
             align-items: center;
-            background-color: #000;
+            height: 100vh;
+            text-align: center;
+            box-sizing: border-box;
+            overflow: hidden; /* Prevent scrolling when overlay is visible */
         }
-        #loading-image {
-            max-width: 200px; /* Maximum width */
-            max-height: 200px; /* Maximum height */
-            width: auto; /* Maintain aspect ratio */
-            height: auto; /* Maintain aspect ratio */
-            opacity: 1;
+
+        .container {
+            background-color: rgba(0, 0, 0, 0.8);
+            padding: 20px;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            max-width: 800px;
+            width: 100%;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+            box-sizing: border-box;
+            z-index: 1;
+        }
+
+        .preview-image {
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+
+        .preview-image img {
+            max-width: 400px; /* Adjust size as needed */
+            width: 100%; /* Make image responsive */
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.7);
+        }
+
+        .download-section {
+            text-align: left;
+            flex: 1;
+        }
+
+        .download-section h1 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #1DB954;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .download-section h1 img {
+            width: 30px; /* Adjust size as needed */
+            height: auto;
+        }
+
+        .download-section p {
+            font-size: 14px;
+            margin-bottom: 20px;
+            color: #b3b3b3;
+        }
+
+        .features {
+            margin-bottom: 20px;
+            font-size: 14px;
+            color: #b3b3b3;
+        }
+
+        .features h2 {
+            font-size: 20px;
+            color: #1DB954;
+            margin-bottom: 10px;
+        }
+
+        .features ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .features li {
+            margin-bottom: 10px;
+        }
+
+        .download-buttons {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .download-buttons a {
+            text-decoration: none;
+            color: #fff;
+            background-color: #1DB954;
+            border-radius: 5px;
+            padding: 10px 20px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s ease;
+            width: 100%;
+            max-width: 220px;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.7);
+        }
+
+        .download-buttons a:hover {
+            background-color: #17a547;
+        }
+
+        .download-buttons img {
+            margin-right: 10px;
+            width: 24px;
+            height: 24px;
+            border-radius: 5px;
+        }
+
+        .mirror-link {
+            font-size: 12px;
+            color: #b3b3b3;
+            margin-top: 5px;
+        }
+
+        .mirror-link a {
+            color: #1DB954;
+            text-decoration: none;
+        }
+
+        .mirror-link a:hover {
+            text-decoration: underline;
+        }
+
+        .social-links {
+            margin-top: 20px;
+        }
+
+        .social-links img {
+            width: 24px;
+            height: 24px;
+            margin: 0 5px;
+            vertical-align: middle;
+            cursor: pointer; /* Indicate that the image is clickable */
+        }
+
+        .disclaimer {
+            font-size: 14px;
+            color: #fff;
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            max-width: 600px; /* Adjust width as needed */
+            width: 100%;
+            box-sizing: border-box;
+            font-weight: bold;
+        }
+
+        .disclaimer a {
+            color: #1DB954;
+            text-decoration: none;
+        }
+
+        .disclaimer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Loading Overlay Styles */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
             transition: opacity 0.5s ease-out;
+        }
+
+        .loading-overlay img {
+            width: 120px; /* Adjust size as needed */
+            height: auto;
+        }
+
+        .loading-overlay.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .preview-image {
+                margin: 0 0 20px 0;
+            }
+
+            .preview-image img {
+                max-width: 300px;
+            }
+
+            .download-buttons a {
+                width: 100%;
+                max-width: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .download-section h1 {
+                font-size: 20px;
+            }
+
+            .download-section p {
+                font-size: 12px;
+            }
+
+            .download-buttons a {
+                font-size: 14px;
+                padding: 8px 16px;
+            }
+
+            .preview-image img {
+                max-width: 250px;
+            }
         }
     </style>
 </head>
 <body>
-    <img id="loading-image" src="images/Spotify-Loading-Animation-4.gif" alt="Loading">
+    <div class="loading-overlay" id="loadingOverlay">
+        <img src="images/Spotify-Loading-Animation-4.gif" alt="Loading...">
+    </div>
+
+    <div class="overlay" id="overlay">
+        <h1>Please Do Not Talk About Us or Share Us</h1>
+        <p>Thanks for your understanding!</p>
+        <button onclick="hideOverlay()">Continue</button>
+    </div>
+
+    <div class="message-overlay" id="message-overlay">
+        <p>Sorry, this is not available at this time.</p>
+    </div>
+
+    <div class="container">
+        <div class="preview-image">
+            <img src="images/featured-image-8.png" alt="XSpot TV Preview">
+        </div>
+        <div class="download-section">
+            <h1>
+                <img src="images/f16a67b93d7e7c64355e35851377e1eb.png" alt="XSpot TV Logo">
+                XSpot TV - Download
+            </h1>
+            <p>Download the latest version of XSpot TV, a Spotify Mod for Android TV.</p>
+            <div class="features">
+                <h2>Features:</h2>
+                <ul>
+                    <li>Ad-Free Streaming</li>
+                    <li>High-Quality Playback</li>
+                    <li>Customizable Interface</li>
+                </ul>
+            </div>
+            <div class="download-buttons">
+                <a href="https://example.com/download/androidtv" class="download-link">
+                    <img src="images/download-icon.png" alt="Download">
+                    Download for Android TV
+                </a>
+                <a href="https://example.com/download/other" class="download-link">
+                    <img src="images/download-icon.png" alt="Download">
+                    Download for Other Devices
+                </a>
+                <div class="mirror-link">
+                    <p>For alternative download links, visit <a href="https://mirror-site.com">this mirror site</a>.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="disclaimer">
+        We do not host the content or servers provided in this app. For more information, please visit our <a href="https://example.com/dmca">DMCA page</a>.
+    </div>
 
     <script>
-        setTimeout(() => {
-            const loadingImage = document.getElementById('loading-image');
-            loadingImage.style.opacity = '0';
-        }, 3000);
+        window.onload = function() {
+            setTimeout(function() {
+                document.getElementById('loadingOverlay').classList.add('hidden');
+            }, 3000); // Hide the loading overlay after 3 seconds
+        };
+
+        function hideOverlay() {
+            document.getElementById('overlay').style.display = 'none';
+        }
     </script>
 </body>
 </html>
