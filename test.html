@@ -1,1 +1,33 @@
-being worked on
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loading Animation</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #000;
+        }
+        #loading-image {
+            opacity: 1;
+            transition: opacity 0.5s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <img id="loading-image" src="images/Spotify-Loading-Animation-4.gif" alt="Loading">
+
+    <script>
+        setTimeout(() => {
+            const loadingImage = document.getElementById('loading-image');
+            loadingImage.style.opacity = '0';
+        }, 3000);
+    </script>
+</body>
+</html>
