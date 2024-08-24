@@ -43,10 +43,11 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
+            min-height: 100vh;
             text-align: center;
             box-sizing: border-box;
             overflow: hidden; /* Prevent scrolling when overlay is visible */
+            scroll-behavior: smooth; /* Smooth scrolling for the page */
         }
 
         .container {
@@ -306,8 +307,8 @@
             e.preventDefault();
         });
 
-        // Disable text selection
-        document.addEventListener('mousedown', function(e) {
+        // Disable copying
+        document.addEventListener('copy', function(e) {
             e.preventDefault();
         });
 
@@ -321,10 +322,6 @@
             if (e.ctrlKey && (e.key === 'U' || e.key === 'I' || e.key === 'J')) {
                 e.preventDefault();
             }
-        });
-
-        // Disable F12 key and Inspect Element context menu
-        document.addEventListener('keydown', function(e) {
             if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && e.key === 'I')) {
                 e.preventDefault();
             }
