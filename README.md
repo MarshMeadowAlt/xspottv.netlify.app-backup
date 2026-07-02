@@ -30,6 +30,13 @@ You can use this repo’s `index.html` as a replacement landing page for hosting
 
 ---
 
+## 🔗 Related Resources
+
+- 🎵 Spotify Resources & Open-Source Alternatives  
+  https://github.com/MarshMeadow/Open-Source-Spotify-Alternatives
+
+---
+
 ## 🧾 Status
 
 | Feature | Status |
@@ -41,13 +48,6 @@ You can use this repo’s `index.html` as a replacement landing page for hosting
 
 ---
 
-## 🔗 Repository
-
-Official archive:
-https://github.com/MarshMeadow/xspottv.netlify.app
-
----
-
 ## ⚠️ Note
 
 This project is preserved for historical/reference purposes only.
@@ -55,5 +55,13 @@ No support or updates will be provided going forward.
 
 ---
 
+## 🔗 Repository
+
+Official archive:
+https://github.com/MarshMeadow/xspottv.netlify.app
+
+---
+
 ## 🧊 Archive Complete
-Thank you for everyone who used or supported this project.
+
+Thank you to everyone who used or supported this project.
