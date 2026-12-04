@@ -2,6 +2,10 @@
 
 ---
 
+> **Backup/clone of [MarshMeadow/xspottv.netlify.app](https://github.com/MarshMeadow/xspottv.netlify.app)** — mirrored copy for archival; development happens on the original repo.
+
+---
+
 # 📦 XSpotTV (Archived)
 
 > 🚫 **This project is no longer available or maintained**
